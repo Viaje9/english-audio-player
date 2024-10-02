@@ -11,7 +11,8 @@
 
     <!-- 音頻播放器控制區域 -->
     <div class="audio-player">
-      <audio id="audio" ref="audio" :src="audio.src" @play="updatePlayStatus" @pause="updatePlayStatus" @timeupdate="updateProgressBar"></audio>
+      <audio id="audio" ref="audio" :src="audio.src" @play="updatePlayStatus" @pause="updatePlayStatus"
+        @timeupdate="updateProgressBar"></audio>
       <input type="range" id="progress-bar" v-model="progress" min="0" max="100" @input="seekAudio" />
       <input type="range" id="speed-control" v-model="playbackRate" min="0.5" max="2" step="0.1" @input="updateSpeed" />
       <label for="speed-control">播放速度: <span id="speed-value">{{ playbackRate }}x</span></label>
@@ -21,7 +22,11 @@
     <div class="transcript">
       <p id="transcript-text">
         <template v-for="(item) in transcript" :key="item.time">
-          <span v-if="item.text" :class="{ highlight: isHighlighted(item.time) }" @click="playSentence(item.time, item.end, $event)">{{ item.text }}</span>
+          <SentenceRate :progress="audio.currentTime" :start-time="item.time" :end-time="item.end"
+            @updateProgress="updatePlayTime($event)">
+            <span v-if="item.text" :id="item.time" :class="{ highlight: isHighlighted(item.time) }"
+              @click="playSentence(item.time, item.end, $event)">{{ item.text }}</span>
+          </SentenceRate>
         </template>
       </p>
     </div>
@@ -38,7 +43,7 @@
 <script setup>
 import { lessons } from "@/assets/transcript.js";
 import { ref, onMounted } from "vue";
-
+import SentenceRate from "@/components/SentenceRate.vue";
 // 課程名稱
 const currentLessonName = ref("");
 // 當前課程索引
@@ -107,8 +112,13 @@ const updatePlayStatus = () => {
   isPlaying.value = !audio.value.paused;
 };
 
+// 更新播放時間
+const updatePlayTime = (info) => {
+  playSentence(info.startTime, info.endTime, { target: info.event });
+}
+
 // 更新播放進度條
-const updateProgressBar = () => {
+const updateProgressBar = (event) => {
   progress.value = (audio.value.currentTime / audio.value.duration) * 100;
   highlightCurrentSentence();
 };
@@ -121,12 +131,14 @@ const seekAudio = () => {
 // 播放指定句子
 const playSentence = (startTime, endTime, event) => {
   audio.value.currentTime = startTime;
-  audio.value.play();
+  setTimeout(() => {
+    audio.value.play();
+  }, 50);
   currentSentenceTime.value = startTime;
   const spanElement = event.target;
   spanElement.classList.add('highlight');
   const stopPlayback = () => {
-    if (audio.value.currentTime >= endTime + 0.3 ) {
+    if (audio.value.currentTime >= endTime + 0.3) {
       audio.value.pause();
       audio.value.removeEventListener('timeupdate', stopPlayback);
       spanElement.classList.remove('highlight');
