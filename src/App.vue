@@ -1,0 +1,173 @@
+<template>
+  <div>
+    <!-- 修改導航欄 -->
+    <nav class="navbar">
+      <ul>
+        <li><a id="prev-lesson" @click="prevLesson">上一課</a></li>
+        <li><a id="current-lesson" class="active">{{ currentLessonName }}</a></li>
+        <li><a id="next-lesson" @click="nextLesson">下一課</a></li>
+      </ul>
+    </nav>
+
+    <!-- 音頻播放器控制區域 -->
+    <div class="audio-player">
+      <audio id="audio" ref="audio" :src="audio.src" @play="updatePlayStatus" @pause="updatePlayStatus" @timeupdate="updateProgressBar"></audio>
+      <input type="range" id="progress-bar" v-model="progress" min="0" max="100" @input="seekAudio" />
+      <input type="range" id="speed-control" min="0.5" max="2" step="0.1" value="1" />
+      <label for="speed-control">播放速度: <span id="speed-value">1x</span></label>
+    </div>
+
+    <!-- 逐字稿顯示區域 -->
+    <div class="transcript">
+      <p id="transcript-text">
+        <template v-for="(item) in transcript" :key="item.time">
+          <span v-if="item.text" :class="{ highlight: isHighlighted(item.time) }" @click="playSentence(item.time, item.end, $event)">{{ item.text }}</span>
+        </template>
+      </p>
+    </div>
+
+    <!-- 新增懸浮控制區 -->
+    <div class="floating-controls">
+      <button id="rewind" @click="rewind">⏪</button>
+      <button id="play-pause" @click="playPause">{{ isPlaying ? '⏸️' : '▶️' }}</button>
+      <button id="fast-forward" @click="fastForward">⏩</button>
+    </div>
+  </div>
+
+</template>
+<script setup>
+import { lessons } from "@/assets/transcript.js";
+import { ref, onMounted } from "vue";
+
+
+// 課程名稱
+const currentLessonName = ref("");
+// 當前課程索引
+const currentLessonIndex = ref(0);
+// 逐字稿
+const transcript = ref([]);
+// 音頻
+const audio = ref(null);
+// 播放狀態
+const isPlaying = ref(false);
+// 播放進度
+const progress = ref(0);
+// 當前播放的句子時間
+const currentSentenceTime = ref(null);
+
+// 上一課
+const prevLesson = () => {
+  currentLessonIndex.value = (currentLessonIndex.value - 1 + lessons.length) % lessons.length;
+  setLesson(currentLessonIndex.value);
+  localStorage.setItem("lessonIndex", currentLessonIndex.value);
+};
+
+// 下一課
+const nextLesson = () => {
+  currentLessonIndex.value = (currentLessonIndex.value + 1) % lessons.length;
+  setLesson(currentLessonIndex.value);
+  localStorage.setItem("lessonIndex", currentLessonIndex.value);
+};
+
+// 倒退
+const rewind = () => {
+  audio.value.currentTime = 0;
+};
+
+// 播放暫停
+const playPause = () => {
+  if (audio.value.paused) {
+    audio.value.play();
+  } else {
+    audio.value.pause();
+  }
+};
+
+// 快進
+const fastForward = () => {
+  audio.value.currentTime = audio.value.duration;
+};
+
+// 設置課程
+const setLesson = (lessonIndex) => {
+  // 設置當前課程
+  currentLessonIndex.value = lessonIndex;
+  const lesson = lessons[lessonIndex];
+  // 設置逐字稿
+  transcript.value = lesson.transcript;
+  // 設置課程名稱
+  currentLessonName.value = lesson.title;
+  // 設置音頻
+  audio.value = new Audio(lesson.audioSrc);
+};
+
+// 更新播放狀態
+const updatePlayStatus = () => {
+  isPlaying.value = !audio.value.paused;
+};
+
+// 更新播放進度條
+const updateProgressBar = () => {
+  progress.value = (audio.value.currentTime / audio.value.duration) * 100;
+  highlightCurrentSentence();
+};
+
+// 調整音頻時間
+const seekAudio = () => {
+  audio.value.currentTime = (progress.value / 100) * audio.value.duration;
+};
+
+// 播放指定句子
+const playSentence = (startTime, endTime, event) => {
+  audio.value.currentTime = startTime;
+  audio.value.play();
+  currentSentenceTime.value = startTime;
+  const spanElement = event.target;
+  spanElement.classList.add('highlight');
+  const stopPlayback = () => {
+    if (audio.value.currentTime >= endTime + 0.3 ) {
+      audio.value.pause();
+      audio.value.removeEventListener('timeupdate', stopPlayback);
+      spanElement.classList.remove('highlight');
+    }
+  };
+  audio.value.addEventListener('timeupdate', stopPlayback);
+};
+
+// 高亮當前播放的句子
+const highlightCurrentSentence = () => {
+  transcript.value.forEach(item => {
+    if (audio.value.currentTime >= item.time && audio.value.currentTime <= item.end) {
+      currentSentenceTime.value = item.time;
+    }
+  });
+};
+
+// 判斷是否高亮
+const isHighlighted = (time) => {
+  return currentSentenceTime.value === time;
+};
+
+// 初始化
+const init = () => {
+  // 讀取 localStorage 中的 lessonIndex
+  const lessonIndex = parseInt(localStorage.getItem("lessonIndex")) || 0;
+  // 設置當前課程索引
+  currentLessonIndex.value = lessonIndex;
+  // 設置當前課程
+  setLesson(lessonIndex);
+};
+
+init();
+
+onMounted(() => {
+  document.addEventListener('keydown', (event) => {
+    if (event.code === 'Space') {
+      console.log('space');
+      playPause();
+    }
+  });
+});
+
+
+</script>
