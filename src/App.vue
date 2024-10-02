@@ -13,8 +13,8 @@
     <div class="audio-player">
       <audio id="audio" ref="audio" :src="audio.src" @play="updatePlayStatus" @pause="updatePlayStatus" @timeupdate="updateProgressBar"></audio>
       <input type="range" id="progress-bar" v-model="progress" min="0" max="100" @input="seekAudio" />
-      <input type="range" id="speed-control" min="0.5" max="2" step="0.1" value="1" />
-      <label for="speed-control">播放速度: <span id="speed-value">1x</span></label>
+      <input type="range" id="speed-control" v-model="playbackRate" min="0.5" max="2" step="0.1" @input="updateSpeed" />
+      <label for="speed-control">播放速度: <span id="speed-value">{{ playbackRate }}x</span></label>
     </div>
 
     <!-- 逐字稿顯示區域 -->
@@ -39,7 +39,6 @@
 import { lessons } from "@/assets/transcript.js";
 import { ref, onMounted } from "vue";
 
-
 // 課程名稱
 const currentLessonName = ref("");
 // 當前課程索引
@@ -54,6 +53,8 @@ const isPlaying = ref(false);
 const progress = ref(0);
 // 當前播放的句子時間
 const currentSentenceTime = ref(null);
+// 播放速度
+const playbackRate = ref(1);
 
 // 上一課
 const prevLesson = () => {
@@ -148,6 +149,11 @@ const isHighlighted = (time) => {
   return currentSentenceTime.value === time;
 };
 
+// 更新播放速度
+const updateSpeed = () => {
+  audio.value.playbackRate = playbackRate.value;
+};
+
 // 初始化
 const init = () => {
   // 讀取 localStorage 中的 lessonIndex
@@ -156,6 +162,8 @@ const init = () => {
   currentLessonIndex.value = lessonIndex;
   // 設置當前課程
   setLesson(lessonIndex);
+  // 設置音頻的初始播放速度
+  audio.value.playbackRate = playbackRate.value;
 };
 
 init();
@@ -168,6 +176,5 @@ onMounted(() => {
     }
   });
 });
-
 
 </script>
