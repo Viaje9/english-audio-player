@@ -411,12 +411,7 @@ const lessonList = [
         text: " Oh, no. Look at me. I'm shaking in my shoes.",
         time: 50.54,
         end: 53.34,
-      },
-      {
-        text: " I'm not. I'm not. I'm not.",
-        time: 56.24,
-        end: 57.28,
-      },
+      }
     ],
   },
   {
