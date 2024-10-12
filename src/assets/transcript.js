@@ -378,8 +378,8 @@ const lessonList = [
         end: 26.24,
       },
       {
-        text: " Hey, she said my presentation was head and shoulders above the others. Way to go.",
-        time: 26.24,
+        text: " She said my presentation was head and shoulders above the others. Way to go.",
+        time: 27.10,
         end: 31.84,
       },
       {
@@ -460,7 +460,7 @@ const lessonList = [
       {
         text: " Maybe go to the movies or to a party.",
         time: 21.66,
-        end: 24.04,
+        end: 23.90,
       },
       {
         text: " Our plans are still up in the air.",
@@ -480,7 +480,7 @@ const lessonList = [
       {
         text: " Dad is really down in the dumps.",
         time: 30.0,
-        end: 31.54,
+        end: 31.44,
       },
       {
         text: " Is Amber the girl with the nose ring and the purple hair?",
@@ -490,7 +490,7 @@ const lessonList = [
       {
         text: " Yeah, I'm crazy about her.",
         time: 35.14,
-        end: 36.68,
+        end: 36.60,
       },
       {
         text: " Don't take this the wrong way, but she's not exactly my cup of tea.",
@@ -584,7 +584,7 @@ const lessonList = [
       },
       {
         text: " I guess I have been a little on edge, but these cookies are just what the doctor ordered.",
-        time: 27.6,
+        time: 28.2,
         end: 32.22,
       },
       {
