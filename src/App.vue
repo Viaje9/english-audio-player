@@ -182,6 +182,8 @@ init();
 
 onMounted(() => {
   document.addEventListener('keydown', (event) => {
+    event.preventDefault();
+    event.stopPropagation(); 
     if (event.code === 'Space') {
       console.log('space');
       playPause();
