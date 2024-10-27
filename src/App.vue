@@ -24,8 +24,14 @@
         <template v-for="(item) in transcript" :key="item.time">
           <SentenceRate :progress="audio.currentTime" :start-time="item.time" :end-time="item.end"
             @updateProgress="updatePlayTime($event)">
-            <span v-if="item.text" :id="item.time" :class="{ highlight: isHighlighted(item.time) }"
-              @click="playSentence(item.time, item.end, $event)">{{ item.text }}</span>
+            <div class="d-flex">
+              <span class="auto-play" @click="playSentenceWithNext(item.time, item.end, $event)">↩️</span>
+              <span class="sentence" v-if="item.text" :id="item.time" :class="{ highlight: isHighlighted(item.time) }"
+                @click="playSentence(item.time, item.end, $event)">
+                {{ item.text }}
+              </span>
+            </div>
+
           </SentenceRate>
         </template>
       </p>
@@ -147,6 +153,16 @@ const playSentence = (startTime, endTime, event) => {
   audio.value.addEventListener('timeupdate', stopPlayback);
 };
 
+// 播放指定句子並跳到下一個句子
+const playSentenceWithNext = (startTime, endTime, event) => {
+  audio.value.currentTime = startTime;
+  setTimeout(() => {
+    audio.value.play();
+    highlightCurrentSentence();
+  }, 50);
+  currentSentenceTime.value = startTime;
+}
+
 // 高亮當前播放的句子
 const highlightCurrentSentence = () => {
   transcript.value.forEach(item => {
@@ -183,7 +199,7 @@ init();
 onMounted(() => {
   document.addEventListener('keydown', (event) => {
     event.preventDefault();
-    event.stopPropagation(); 
+    event.stopPropagation();
     if (event.code === 'Space') {
       console.log('space');
       playPause();
