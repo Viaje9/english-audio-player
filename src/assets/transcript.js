@@ -670,7 +670,7 @@ const lessonList = [
       {
         text: " Running your own business is lots of work.",
         time: 24.36,
-        end: 26.42,
+        end: 26.32,
       },
       {
         text: " Are you prepared to work like a dog?",
@@ -720,7 +720,7 @@ const lessonList = [
       {
         text: " Needless to say, I have mixed feelings about working for you.",
         time: 48.42,
-        end: 51.64,
+        end: 51.44,
       },
       {
         text: " I'll be nice. I promise you'll be a happy camper.",
@@ -729,7 +729,7 @@ const lessonList = [
       },
       {
         text: " Okay, let's give it a shot, boss.",
-        time: 55.75999999999999,
+        time: 55.65,
         end: 57.6,
       },
     ],
@@ -765,7 +765,7 @@ const lessonList = [
       {
         text: " I've got great news, Mom.",
         time: 19.94,
-        end: 21.24,
+        end: 21.19,
       },
       {
         text: " What is it?",
@@ -785,11 +785,11 @@ const lessonList = [
       {
         text: " Mom, I'm not going to beat around the bush.",
         time: 26.94,
-        end: 29.12,
+        end: 28.88,
       },
       {
-        text: " I need to borrow $1,000 for a new guitar.",
-        time: 29.12,
+        text: " I need to borrow one thousand dollars for a new guitar.",
+        time: 29.29,
         end: 31.58,
       },
       {
@@ -800,7 +800,7 @@ const lessonList = [
       {
         text: " We aren't made of money.",
         time: 35.14,
-        end: 36.4,
+        end: 36.34,
       },
       {
         text: " You're not? I thought you were millionaires, like Donald and Ivana Trump.",
@@ -815,7 +815,7 @@ const lessonList = [
       {
         text: " I promise. I'll pay you back.",
         time: 44.12,
-        end: 45.62,
+        end: 45.52,
       },
       {
         text: " How?",
@@ -843,13 +843,8 @@ const lessonList = [
         end: 57.42,
       },
       {
-        text: " With my guitar playing and...",
-        time: 57.48,
-        end: 59.1,
-      },
-      {
-        text: " Amber's beautiful voice, we're sure to make a splash.",
-        time: 59.12,
+        text: " With my guitar playing and Amber's beautiful voice, we're sure to make a splash.",
+        time: 57.58,
         end: 61.68,
       },
       {
@@ -858,13 +853,13 @@ const lessonList = [
         end: 64.46,
       },
       {
-        text: " You're going to have to work for that $1,000.",
-        time: 64.62,
+        text: " You're going to have to work for that one thousand dollars.",
+        time: 64.72,
         end: 66.72,
       },
       {
         text: " How?",
-        time: 67.16,
+        time: 67.30,
         end: 67.54,
       },
       {
@@ -935,17 +930,17 @@ const lessonList = [
       {
         text: " Stop kidding around. Let's get down to business. I need your help.",
         time: 36.88,
-        end: 40.58,
+        end: 40.48,
       },
       {
         text: " You want me to help you?",
         time: 40.78,
-        end: 42.3,
+        end: 42.1,
       },
       {
         text: " Yes. I need you to talk your friends into voting for me.",
         time: 42.7,
-        end: 45.54,
+        end: 45.44,
       },
       {
         text: " But you've never given my friends the time of day. All you give them is a cold shoulder.",
@@ -968,13 +963,8 @@ const lessonList = [
         end: 58.74,
       },
       {
-        text: " Let's talk about your friends.",
+        text: " Let's talk about your friends and their votes.",
         time: 59.02,
-        end: 59.98,
-      },
-      {
-        text: " Your friends and their votes.",
-        time: 60.0,
         end: 61.62,
       },
       {
@@ -984,12 +974,12 @@ const lessonList = [
       },
       {
         text: " If you do my chemistry homework, I'll help you get the votes.",
-        time: 64.58,
+        time: 64.75,
         end: 67.16,
       },
       {
         text: " I'm not crazy about that idea. But okay, it's a deal. I hope I can count on you.",
-        time: 67.38,
+        time: 67.58,
         end: 72.62,
       },
     ],
@@ -1029,7 +1019,7 @@ const lessonList = [
       },
       {
         text: " My wife baked these cookies from scratch. Please take one.",
-        time: 26.0,
+        time: 26.8,
         end: 30.42,
       },
       {
@@ -1069,7 +1059,7 @@ const lessonList = [
       },
       {
         text: " Can you give me a ballpark figure now?",
-        time: 63.88,
+        time: 63.98,
         end: 66.18,
       },
       {
@@ -1108,28 +1098,13 @@ const lessonList = [
         end: 22.1,
       },
       {
-        text: " Can't complain.",
+        text: " Can't complain.  Bob, I've had a chance to crunch some numbers. I can pay you 50 cents per cookie.",
         time: 22.66,
-        end: 23.62,
-      },
-      {
-        text: " Bob, I've had a chance to crunch some numbers.",
-        time: 24.740000000000002,
-        end: 27.68,
-      },
-      {
-        text: " I can pay you 50 cents per cookie.",
-        time: 27.68,
         end: 30.8,
       },
       {
-        text: " That's out of the question.",
+        text: " That's out of the question. At that price, it's not worth our while.",
         time: 31.44,
-        end: 32.76,
-      },
-      {
-        text: " At that price, it's not worth our while.",
-        time: 32.94,
         end: 35.62,
       },
       {
@@ -1138,13 +1113,8 @@ const lessonList = [
         end: 39.06,
       },
       {
-        text: " Okay. Let me sweeten the deal.",
+        text: " Okay. Let me sweeten the deal. 60 cents per cookie?",
         time: 40.38000000000001,
-        end: 43.3,
-      },
-      {
-        text: " 60 cents per cookie?",
-        time: 43.86,
         end: 45.78,
       },
       {
@@ -1153,18 +1123,8 @@ const lessonList = [
         end: 50.14,
       },
       {
-        text: " Okay, okay. You've twisted my arm.",
+        text: " Okay, okay. You've twisted my arm. I'll pay you 75 cents per cookie.  Take it or leave it.",
         time: 50.76,
-        end: 54.0,
-      },
-      {
-        text: " I'll pay you 75 cents per cookie.",
-        time: 54.28,
-        end: 57.48,
-      },
-      {
-        text: " Take it or leave it.",
-        time: 57.68,
         end: 59.26,
       },
       {
@@ -1183,13 +1143,8 @@ const lessonList = [
         end: 68.14,
       },
       {
-        text: " Let's get the ball rolling.",
+        text: " Let's get the ball rolling.  Bring me 2,000 cookies on Monday morning by 9 a.m.",
         time: 68.86,
-        end: 70.74,
-      },
-      {
-        text: " Bring me 2,000 cookies on Monday morning by 9 a.m.",
-        time: 71.68,
         end: 76.34,
       },
     ],
@@ -1753,7 +1708,7 @@ const lessonList = [
         end: 6.72,
       },
       {
-        text: " Carol phones Bob to tell him the cookies are selling very well and that she needs another 1,000 by the morning.",
+        text: " Carol phones Bob to tell him the cookies are selling very well and that she needs another one thousand dollars by the morning.",
         time: 8.06,
         end: 13.36,
       },
@@ -1773,7 +1728,7 @@ const lessonList = [
         end: 26.58,
       },
       {
-        text: " We've sold out. I need more right away. Bring me another 1,000 by tomorrow at 9 a.m.",
+        text: " We've sold out. I need more right away. Bring me another one thousand dollars by tomorrow at 9 a.m.",
         time: 27.340000000000003,
         end: 35.8,
       },
