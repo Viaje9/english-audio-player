@@ -158,7 +158,7 @@ const playSentenceWithNext = (startTime, endTime, event) => {
   audio.value.currentTime = startTime;
   setTimeout(() => {
     audio.value.play();
-    highlightCurrentSentence();
+    setTimeout(highlightCurrentSentence);
   }, 50);
   currentSentenceTime.value = startTime;
 }
