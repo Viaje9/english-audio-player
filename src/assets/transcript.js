@@ -1173,13 +1173,8 @@ const lessonList = [
         end: 14.8,
       },
       {
-        text: " I know I've been down in the dumps since I got fired,",
+        text: " I know I've been down in the dumps since I got fired,  but things are looking up now.",
         time: 16.200000000000003,
-        end: 18.86,
-      },
-      {
-        text: " but things are looking up now.",
-        time: 19.02,
         end: 20.48,
       },
       {
@@ -1193,23 +1188,13 @@ const lessonList = [
         end: 24.86,
       },
       {
-        text: " But we're going to have to bake like crazy over the weekend.",
+        text: " But we're going to have to bake like crazy over the weekend.  They want 2,000 cookies by Monday.",
         time: 25.08,
-        end: 27.64,
-      },
-      {
-        text: " They want 2,000 cookies by Monday.",
-        time: 27.68,
         end: 29.76,
       },
       {
-        text: " 2,000 cookies in three days?",
+        text: " 2,000 cookies in three days?  Don't you think you've bitten off more than you can chew?",
         time: 30.0,
-        end: 32.2,
-      },
-      {
-        text: " Don't you think you've bitten off more than you can chew?",
-        time: 32.64,
         end: 35.06,
       },
       {
@@ -1218,23 +1203,13 @@ const lessonList = [
         end: 38.66,
       },
       {
-        text: " Fortunately, there are four of us here.",
+        text: " Fortunately, there are four of us here. You kids will have to pitch in, too.",
         time: 39.1,
-        end: 41.08,
-      },
-      {
-        text: " You kids will have to pitch in, too.",
-        time: 41.2,
         end: 43.0,
       },
       {
-        text: " Sorry, but I can't.",
+        text: " Sorry, but I can't.  I have to finish Ted's chemistry homework.",
         time: 44.08,
-        end: 45.64,
-      },
-      {
-        text: " I have to finish Ted's chemistry homework.",
-        time: 45.68,
         end: 47.82,
       },
       {
@@ -1253,18 +1228,8 @@ const lessonList = [
         end: 56.62,
       },
       {
-        text: " For heaven's sake, Nicole.",
+        text: " For heaven's sake, Nicole. It's like pulling teeth. Getting you to do any work around here.",
         time: 57.08,
-        end: 58.44,
-      },
-      {
-        text: " It's like pulling teeth.",
-        time: 58.72,
-        end: 59.78,
-      },
-      {
-        text: " Getting you to do any work around here.",
-        time: 60.0,
         end: 61.46,
       },
     ],
@@ -1330,7 +1295,7 @@ const lessonList = [
       {
         text: " Don't worry, Mom. Your business is in good hands with Amber.",
         time: 39.54,
-        end: 42.44,
+        end: 42.24,
       },
       {
         text: " She really knows her stuff.",
@@ -1370,7 +1335,7 @@ const lessonList = [
       {
         text: " Mom, you can watch Amber bake if you want.",
         time: 62.36,
-        end: 64.46,
+        end: 64.26,
       },
       {
         text: " You might pick up a few tricks of the trade.",
