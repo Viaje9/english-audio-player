@@ -28,7 +28,7 @@
               <span class="auto-play" @click="playSentenceWithNext(item.time, item.end, $event)">↩️</span>
               <span class="sentence" v-if="item.text" :id="item.time" :class="{ highlight: isHighlighted(item.time) }"
                 @click="playSentence(item.time, item.end, $event)">
-                {{ item.text }}
+                <span v-html="item.text"></span>
               </span>
             </div>
 

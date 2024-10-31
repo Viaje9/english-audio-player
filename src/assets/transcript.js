@@ -379,7 +379,7 @@ const lessonList = [
       },
       {
         text: " She said my presentation was head and shoulders above the others. Way to go.",
-        time: 27.10,
+        time: 27.1,
         end: 31.84,
       },
       {
@@ -411,7 +411,7 @@ const lessonList = [
         text: " Oh, no. Look at me. I'm shaking in my shoes.",
         time: 50.54,
         end: 53.34,
-      }
+      },
     ],
   },
   {
@@ -460,7 +460,7 @@ const lessonList = [
       {
         text: " Maybe go to the movies or to a party.",
         time: 21.66,
-        end: 23.90,
+        end: 23.9,
       },
       {
         text: " Our plans are still up in the air.",
@@ -490,7 +490,7 @@ const lessonList = [
       {
         text: " Yeah, I'm crazy about her.",
         time: 35.14,
-        end: 36.60,
+        end: 36.6,
       },
       {
         text: " Don't take this the wrong way, but she's not exactly my cup of tea.",
@@ -859,7 +859,7 @@ const lessonList = [
       },
       {
         text: " How?",
-        time: 67.30,
+        time: 67.3,
         end: 67.54,
       },
       {
@@ -1258,7 +1258,7 @@ const lessonList = [
         end: 17.96,
       },
       {
-        text: " Mom, Amber is here to lend a hand with the cookies.",
+        text: "Mom,<u> Amber is here </u>&nbsp;<u>to lend a hand</u> with the cookies.",
         time: 18.640000000000004,
         end: 21.06,
       },

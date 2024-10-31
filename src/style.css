@@ -134,3 +134,7 @@ span {
 .auto-play {
   padding: 0 5px;
 }
+
+u {
+  text-decoration: underline;
+}
