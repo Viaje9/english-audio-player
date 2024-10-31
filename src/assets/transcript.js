@@ -1338,7 +1338,7 @@ const lessonList = [
         end: 64.26,
       },
       {
-        text: " You might pick up a few tricks of the trade.",
+        text: " You might <u>pick up a few tricks</u> <u>of the trade</u>.",
         time: 64.54,
         end: 66.22,
       },
@@ -1378,12 +1378,12 @@ const lessonList = [
         end: 83.78,
       },
       {
-        text: " Mom, why don't you just call it a night and go to bed?",
+        text: " Mom, <u>why don't you</u> <u>just call it a night</u> and go to bed?",
         time: 84.26,
         end: 86.4,
       },
       {
-        text: " You've been working your tail off all day.",
+        text: " <u>You've been working your tail</u> <u>off all day</u>.",
         time: 86.74,
         end: 88.56,
       },
