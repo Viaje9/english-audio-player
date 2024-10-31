@@ -23,7 +23,7 @@
       <p id="transcript-text">
         <template v-for="(item) in transcript" :key="item.time">
           <SentenceRate :progress="audio.currentTime" :start-time="item.time" :end-time="item.end"
-            @updateProgress="updatePlayTime($event)">
+            @updateProgress="updatePlayTime($event)" @pauseAudio="playPause()">
             <div class="d-flex">
               <span class="auto-play" @click="playSentenceWithNext(item.time, item.end, $event)">↩️</span>
               <span class="sentence" v-if="item.text" :id="item.time" :class="{ highlight: isHighlighted(item.time) }"
