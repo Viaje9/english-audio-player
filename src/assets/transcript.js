@@ -1394,7 +1394,7 @@ const lessonList = [
     content: [
       {
         text: " Lesson 14. Amber and Ted heat up the kitchen.",
-        time: 0,
+        time: 3,
         end: 7,
       },
       {
@@ -1554,8 +1554,8 @@ const lessonList = [
       },
       {
         text: " That must be a load off your mind.",
-        time: 28.62,
-        end: 31.26,
+        time: 29.2,
+        end: 31.06,
       },
       {
         text: " It's not.",
@@ -1589,7 +1589,7 @@ const lessonList = [
       },
       {
         text: " Why would I want to do that?",
-        time: 45.6,
+        time: 46,
         end: 47.06,
       },
       {
@@ -1614,7 +1614,7 @@ const lessonList = [
       },
       {
         text: " There are four candidates running for president.",
-        time: 58.62,
+        time: 59,
         end: 61.44,
       },
       {
@@ -1623,24 +1623,14 @@ const lessonList = [
         end: 63.66,
       },
       {
-        text: " In reality, you have just one choice.",
+        text: " In reality, you have just one choice.  Me.",
         time: 63.96,
-        end: 66.78,
-      },
-      {
-        text: " Me.",
-        time: 67.02,
         end: 67.48,
       },
       {
-        text: " You can't say that.",
+        text: " You can't say that.  You'll turn off your audience immediately.",
         time: 68.16000000000001,
-        end: 69.66,
-      },
-      {
-        text: " You'll turn off your audience immediately.",
-        time: 69.82,
-        end: 71.72,
+        end: 71.92,
       },
       {
         text: " It sounds like I have a big head.",
