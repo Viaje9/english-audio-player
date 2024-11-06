@@ -23,7 +23,7 @@
       <p id="transcript-text">
         <template v-for="(item) in transcript" :key="item.time">
           <SentenceRate :progress="audio.currentTime" :start-time="item.time" :end-time="item.end"
-            @updateProgress="updatePlayTime($event)" @pauseAudio="playPause()">
+            @updateProgress="playSentenceWithNext($event.startTime)" @pauseAudio="playPause()">
             <div class="d-flex">
               <span class="auto-play" @click="playSentenceWithNext(item.time, item.end, $event)">↩️</span>
               <span class="sentence" v-if="item.text" :id="item.time" :class="{ highlight: isHighlighted(item.time) }"
@@ -154,7 +154,7 @@ const playSentence = (startTime, endTime, event) => {
 };
 
 // 播放指定句子並跳到下一個句子
-const playSentenceWithNext = (startTime, endTime, event) => {
+const playSentenceWithNext = (startTime) => {
   audio.value.currentTime = startTime;
   setTimeout(() => {
     audio.value.play();
