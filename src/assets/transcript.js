@@ -1728,8 +1728,13 @@ const lessonList = [
         end: 6.72,
       },
       {
-        text: " Carol phones Bob to tell him the cookies are selling very well and that she needs another one thousand dollars by the morning.",
+        text: " Carol phones Bob to tell him the cookies are selling very well",
         time: 8.06,
+        end: 10.59,
+      },
+      {
+        text: "and that she needs another one thousand by the morning.",
+        time: 11.06,
         end: 13.36,
       },
       {
@@ -1748,7 +1753,7 @@ const lessonList = [
         end: 26.58,
       },
       {
-        text: " We've sold out. I need more right away. Bring me another one thousand dollars by tomorrow at 9 a.m.",
+        text: " We've sold out. I need more right away. Bring me another one thousand by tomorrow at 9 a.m.",
         time: 27.340000000000003,
         end: 35.8,
       },
@@ -1819,8 +1824,8 @@ const lessonList = [
       },
       {
         text: " The cookies are selling like hotcakes.",
-        time: 18.0,
-        end: 20.16,
+        time: 18.2,
+        end: 20,
       },
       {
         text: " Way to go, Dad!",
@@ -1834,18 +1839,18 @@ const lessonList = [
       },
       {
         text: " We need another thousand by morning.",
-        time: 23.86,
+        time: 24.0,
         end: 26.0,
       },
       {
         text: " One thousand by tomorrow morning? That's impossible.",
-        time: 26.0,
+        time: 26.9,
         end: 29.76,
       },
       {
         text: " Amber and I will lend a hand.",
         time: 30.480000000000004,
-        end: 31.82,
+        end: 31.62,
       },
       {
         text: " She's a real night owl, so she won't mind staying up late.",
@@ -1854,18 +1859,18 @@ const lessonList = [
       },
       {
         text: " Nicole, we'll need your help, too.",
-        time: 35.34,
+        time: 35.24,
         end: 37.16,
       },
       {
         text: " Bake cookies the night before the elections? Nothing doing.",
-        time: 37.7,
+        time: 37.9,
         end: 41.3,
       },
       {
         text: " Lighten up, Big Shot.",
         time: 41.940000000000005,
-        end: 42.98,
+        end: 42.78,
       },
       {
         text: " You're running for high school president, not president of the United States.",
@@ -1884,7 +1889,7 @@ const lessonList = [
       },
       {
         text: " We need to get the show on the road.",
-        time: 52.0,
+        time: 52.3,
         end: 53.66,
       },
     ],
