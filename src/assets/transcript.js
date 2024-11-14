@@ -1928,8 +1928,13 @@ const lessonList = [
         end: 27.24,
       },
       {
-        text: " But I was a sure thing. If I hadn't stayed up so late baking cookies, I wouldn't have messed up my speech.",
-        time: 27.24,
+        text: " But I was a sure thing.",
+        time: 27.64,
+        end: 28.8,
+      },
+      {
+        text: " If I hadn't stayed up so late baking cookies, I wouldn't have messed up my speech.",
+        time: 29.2,
         end: 33.48,
       },
       {
@@ -1948,23 +1953,33 @@ const lessonList = [
         end: 42.94,
       },
       {
-        text: " They must have made a mistake while counting the votes. I'll demand a recount on Monday and set the record straight.",
+        text: " They must have made a mistake while counting the votes.",
         time: 43.38,
+        end: 45.8,
+      },
+      {
+        text: "I'll demand a recount on Monday and set the record straight.",
+        time: 46.0,
         end: 49.08,
       },
       {
-        text: " Don't make a fool of yourself, Nicole. Face it. Andrea won the election fair and square.",
+        text: " Don't make a fool of yourself, Nicole. Face it.",
         time: 49.720000000000006,
+        end: 52.2,
+      },
+      {
+        text: " Andrea won the election fair and square.",
+        time: 52.4,
         end: 54.56,
       },
       {
-        text: " Well, I just don't know where I'm going.",
+        text: " Well, I just don't know where I went wrong.",
         time: 55.06,
-        end: 57.22,
+        end: 58.22,
       },
       {
         text: " Here, take a chocolate chip cookie. That'll cheer you up for sure.",
-        time: 57.24,
+        time: 58.84,
         end: 63.02,
       },
     ],
@@ -1973,13 +1988,23 @@ const lessonList = [
     lesson: "20",
     content: [
       {
-        text: " Lesson 20. Bob gets an angry call from Carol. Carol calls Bob to tell him that a customer found a hair in her cookie.",
+        text: " Lesson 20. Bob gets an angry call from Carol.",
         time: 2.5200000000000005,
+        end: 6.52,
+      },
+      {
+        text: " Carol calls Bob to tell him that a customer found a hair in her cookie.",
+        time: 7.8,
         end: 11.78,
       },
       {
-        text: " Bob wants Carol to forget about this, but Carol thinks it's very serious. She refuses to buy any more cookies from Bob.",
-        time: 12.9,
+        text: " Bob wants Carol to forget about this, but Carol thinks it's very serious.",
+        time: 12.1,
+        end: 18,
+      },
+      {
+        text: " She refuses to buy any more cookies from Bob.",
+        time: 18.5,
         end: 22.26,
       },
       {
@@ -1989,7 +2014,7 @@ const lessonList = [
       },
       {
         text: " Oh yeah? What happened?",
-        time: 27.76,
+        time: 28.36,
         end: 29.92,
       },
       {
@@ -2023,13 +2048,8 @@ const lessonList = [
         end: 52.94,
       },
       {
-        text: " The health department would throw the book at me if they found it.",
+        text: " The health department would throw the book at me if they found out about this.",
         time: 53.86,
-        end: 57.74,
-      },
-      {
-        text: " I'm sorry, but I've found out about this.",
-        time: 57.76,
         end: 58.84,
       },
       {
@@ -2043,18 +2063,28 @@ const lessonList = [
         end: 65.06,
       },
       {
-        text: " But I was just getting a handle on the cookie business. Now what will I do? I don't have any other way of making a living.",
+        text: " But I was just getting a handle on the cookie business.",
         time: 65.76,
+        end: 68.78,
+      },
+      {
+        text: "Now what will I do? I don't have any other way of making a living.",
+        time: 69.26,
         end: 73.28,
       },
       {
-        text: " My heart goes out to you, Bob. But you need to get your act together. I want to sell chocolate chip cookies, not hair cookies.",
+        text: " My heart goes out to you, Bob. But you need to get your act together. ",
         time: 74.56,
+        end: 79.1,
+      },
+      {
+        text: " I want to sell chocolate chip cookies, not hair cookies.",
+        time: 79.6,
         end: 83.86,
       },
       {
         text: " I guess I just knocked myself out for the past week for nothing.",
-        time: 83.86,
+        time: 84.36,
         end: 88.06,
       },
       {
