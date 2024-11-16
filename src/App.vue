@@ -28,7 +28,7 @@
             <div class="d-flex">
               <span class="auto-play" @click="playSentenceWithNext(item.time, item.end, $event)">↩️</span>
               <span class="sentence" v-if="item.text" :id="item.time" :class="{ highlight: isHighlighted(item.time) }"
-                @click="playSentence(item.time, item.end, $event)">
+                @click="playSentenceDebounce(item.time, item.end, $event)">
                 <span v-html="item.text"></span>
               </span>
             </div>
@@ -51,6 +51,7 @@
 import { lessons } from "@/assets/transcript.js";
 import { ref, onMounted } from "vue";
 import SentenceRate from "@/components/SentenceRate.vue";
+
 // 課程名稱
 const currentLessonName = ref("");
 // 當前課程索引
@@ -165,7 +166,22 @@ const playSentence = (startTime, endTime, event) => {
     }
   };
   audio.value.addEventListener('timeupdate', stopPlayback);
-};
+}
+
+let debounceTimer = ref(null);
+
+const playSentenceDebounce = (startTime, endTime, event) => {
+  if (!debounceTimer.value) {
+    debounceTimer.value = setTimeout(() => {
+      playSentence(startTime, endTime, event);
+      clearTimeout(debounceTimer.value);
+      debounceTimer.value = null
+    }, 200);
+  } else {
+    clearTimeout(debounceTimer.value);
+    debounceTimer.value = null
+  }
+}
 
 // 播放指定句子並跳到下一個句子
 const playSentenceWithNext = (startTime) => {
