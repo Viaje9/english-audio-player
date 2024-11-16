@@ -11,6 +11,7 @@
 
     <!-- 音頻播放器控制區域 -->
     <div class="audio-player">
+      <button class="auto-play-btn" @click="autoPlay = !autoPlay">{{ autoPlay ? '自動播放' : '重複播放' }}</button>
       <audio id="audio" ref="audio" :src="audio.src" @play="updatePlayStatus" @pause="updatePlayStatus"
         @timeupdate="updateProgressBar"></audio>
       <input type="range" id="progress-bar" v-model="progress" min="0" max="100" @input="seekAudio" />
@@ -23,7 +24,7 @@
       <p id="transcript-text">
         <template v-for="(item) in transcript" :key="item.time">
           <SentenceRate :progress="audio.currentTime" :start-time="item.time" :end-time="item.end"
-            @updateProgress="playSentenceWithNext($event.startTime)" @pauseAudio="playPause()">
+            @updateProgress="handleUpdateProgress" @pauseAudio="playPause()">
             <div class="d-flex">
               <span class="auto-play" @click="playSentenceWithNext(item.time, item.end, $event)">↩️</span>
               <span class="sentence" v-if="item.text" :id="item.time" :class="{ highlight: isHighlighted(item.time) }"
@@ -66,6 +67,19 @@ const progress = ref(0);
 const currentSentenceTime = ref(null);
 // 播放速度
 const playbackRate = ref(1);
+
+const autoPlay = ref(true);
+
+const handleUpdateProgress = ($event) => {
+  if (autoPlay.value) {
+    playSentenceWithNext($event.startTime)
+  } else {
+    updatePlayTime($event)
+  }
+
+
+
+}
 
 // 上一課
 const prevLesson = () => {
