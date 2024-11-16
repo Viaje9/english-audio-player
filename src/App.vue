@@ -28,7 +28,7 @@
             <div class="d-flex">
               <span class="auto-play" @click="playSentenceWithNext(item.time, item.end, $event)">↩️</span>
               <span class="sentence" v-if="item.text" :id="item.time" :class="{ highlight: isHighlighted(item.time) }"
-                @click="playSentenceDebounce(item.time, item.end, $event)">
+                @mouseup="playSentenceDebounce(item.time, item.end, $event)">
                 <span v-html="item.text"></span>
               </span>
             </div>
@@ -170,8 +170,8 @@ const playSentence = (startTime, endTime, event) => {
 
 let debounceTimer = ref(null);
 
-const playSentenceDebounce = (startTime, endTime, event) => {
-  if (!debounceTimer.value) {
+const playSentenceDebounce = (startTime, endTime, event) => {  
+  if (!debounceTimer.value && window.getSelection().toString().length === 0) {
     debounceTimer.value = setTimeout(() => {
       playSentence(startTime, endTime, event);
       clearTimeout(debounceTimer.value);
