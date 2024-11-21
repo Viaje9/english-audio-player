@@ -17,7 +17,11 @@
       <input type="range" id="progress-bar" v-model="progress" min="0" max="100" @input="seekAudio" />
       <input type="range" id="speed-control" v-model="playbackRate" min="0.5" max="2" step="0.1" @input="updateSpeed" />
       <label for="speed-control">播放速度: <span id="speed-value">{{ playbackRate }}x</span></label>
+      
     </div>
+
+    <!-- 新增計數器組件 -->
+    <Counter />
 
     <!-- 逐字稿顯示區域 -->
     <div class="transcript">
@@ -51,6 +55,7 @@
 import { lessons } from "@/assets/transcript.js";
 import { ref, onMounted } from "vue";
 import SentenceRate from "@/components/SentenceRate.vue";
+import Counter from "@/components/Counter.vue";
 
 // 課程名稱
 const currentLessonName = ref("");
@@ -69,7 +74,7 @@ const currentSentenceTime = ref(null);
 // 播放速度
 const playbackRate = ref(1);
 
-const autoPlay = ref(true);
+const autoPlay = ref(false);
 
 const handleUpdateProgress = ($event) => {
   if (autoPlay.value) {
