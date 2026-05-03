@@ -17,7 +17,7 @@
       <input type="range" id="progress-bar" v-model="progress" min="0" max="100" @input="seekAudio" />
       <input type="range" id="speed-control" v-model="playbackRate" min="0.5" max="2" step="0.1" @input="updateSpeed" />
       <label for="speed-control">播放速度: <span id="speed-value">{{ playbackRate }}x</span></label>
-      
+
     </div>
 
     <!-- 新增計數器組件 -->
@@ -175,7 +175,7 @@ const playSentence = (startTime, endTime, event) => {
 
 let debounceTimer = ref(null);
 
-const playSentenceDebounce = (startTime, endTime, event) => {  
+const playSentenceDebounce = (startTime, endTime, event) => {
   if (!debounceTimer.value && window.getSelection().toString().length === 0) {
     debounceTimer.value = setTimeout(() => {
       playSentence(startTime, endTime, event);
@@ -233,10 +233,8 @@ init();
 
 onMounted(() => {
   document.addEventListener('keydown', (event) => {
-    event.preventDefault();
-    event.stopPropagation();
     if (event.code === 'Space') {
-      console.log('space');
+      event.preventDefault();
       playPause();
     }
   });

@@ -38,7 +38,7 @@ const lessonList = [
         end: 29.56,
       },
       {
-        text: " Yeah, these days everybody's shopping at our competition on a Stabes furniture store.",
+        text: " Yeah, these days everybody's shopping at our competition, Honest Abe's furniture store.",
         time: 30.0,
         end: 34.26,
       },
@@ -78,18 +78,8 @@ const lessonList = [
         end: 58.36,
       },
       {
-        text: " It's too late for that.",
+        text: " It's too late for that. You're fired.",
         time: 58.66,
-        end: 59.56,
-      },
-      {
-        text: " Your advertising campaign was a real flop.",
-        time: 59.66,
-        end: 59.98,
-      },
-      {
-        text: " You're fired.",
-        time: 59.98,
         end: 60.28,
       },
       {
@@ -2193,53 +2183,88 @@ const lessonList = [
     lesson: "22",
     content: [
       {
-        text: " Lesson 22 Susan shares the good news. Bob tells Susan that the village market won't take their",
+        text: " Lesson 22 Susan shares the good news. ",
         time: 1.8000000000000012,
-        end: 9.38,
+        end: 5.38,
       },
       {
-        text: " cookies anymore. Susan tells Bob that the National Cookie Company wants to buy out Susan's scrumptious",
-        time: 9.38,
-        end: 16.98,
+        text: " Bob tells Susan that the village market won't take their  cookies anymore.",
+        time: 6.3,
+        end: 10.38,
       },
       {
-        text: " cookies. Dear, I've got some bad news. What's the matter, Bob? The village market won't take any",
-        time: 16.98,
-        end: 25.32,
+        text: " Susan tells Bob that the National Cookie Company wants to buy out Susan's scrumptious cookies.",
+        time: 10.88,
+        end: 17.5,
       },
       {
-        text: " more of our cookies. Why not? They're selling like hotcakes. I know, but a lady found a blue",
-        time: 25.32,
-        end: 31.88,
+        text: " Dear, I've got some bad news.",
+        time: 18.8,
+        end: 20.9,
       },
       {
-        text: " hair in her cookie. Now Carol refuses to sell them. Carol is such a dragon lady. We're better",
-        time: 31.88,
-        end: 39.06,
+        text: " What's the matter, Bob?",
+        time: 21.5,
+        end: 22.82,
       },
       {
-        text: " off having nothing to do with her. She's not my cup of tea either, but she was selling lots of",
-        time: 39.06,
-        end: 45.14,
+        text: " The village market won't take any more of our cookies.",
+        time: 23.5,
+        end: 26.22,
       },
       {
-        text: " cookies. Oh well, that's the way the cookie crumbles. Haha, get it? Susan, this is no laughing matter.",
-        time: 45.14,
+        text: " Why not? They're selling like hotcakes.",
+        time: 26.82,
+        end: 29.2,
+      },
+      {
+        text: " I know, but a lady found a blue hair in her cookie. Now Carol refuses to sell them.",
+        time: 29.8,
+        end: 35.1,
+      },
+      {
+        text: " Carol is such a dragon lady. We're better off having nothing to do with her. ",
+        time: 35.7,
+        end: 41.2,
+      },
+      {
+        text: " She's not my cup of tea either, but she was selling lots of cookies.",
+        time: 41.8,
+        end: 45.74,
+      },
+      {
+        text: " Oh well, that's the way the cookie crumbles. Haha, get it?",
+        time: 46.3,
+        end: 50.3,
+      },
+      {
+        text: " Susan, this is no laughing matter.",
+        time: 51.1,
         end: 52.88,
       },
       {
-        text: " Bob, we don't need the village market.",
+        text: " Bob, we don't need the village market anymore.",
         time: 53.26,
-        end: 55.3,
+        end: 56.3,
       },
       {
-        text: " Why not? The National Cookie Company called. They want to buy out our business. Susan, this is a dream",
-        time: 55.32,
-        end: 64.92,
+        text: " Why not? ",
+        time: 56.8,
+        end: 57.7,
       },
       {
-        text: " come true. It looks like we've struck it rich. Yes, soon we'll be rolling in dough.",
-        time: 64.92,
+        text: " The National Cookie Company called. They want to buy out our business.",
+        time: 58.3,
+        end: 63.2,
+      },
+      {
+        text: "Susan, this is a dream come true. It looks like we've struck it rich. ",
+        time: 63.62,
+        end: 67.8,
+      },
+      {
+        text: " Yes, soon we'll be rolling in dough.",
+        time: 68.3,
         end: 70.8,
       },
     ],
@@ -2323,18 +2348,8 @@ const lessonList = [
         end: 54.82,
       },
       {
-        text: " What?",
-        time: 55.28,
-        end: 55.8,
-      },
-      {
-        text: " I don't think you...",
-        time: 55.8,
-        end: 56.38,
-      },
-      {
         text: " I don't think you lost your head. I just think you've got rocks in your head.",
-        time: 56.4,
+        time: 55.28,
         end: 59.24,
       },
       {
@@ -2384,7 +2399,7 @@ const lessonList = [
       },
       {
         text: " Ted, you know how all along you've been in charge of all the lyrics for our band?",
-        time: 18.18000000000001,
+        time: 17.8,
         end: 23.18,
       },
       {
@@ -2454,7 +2469,7 @@ const lessonList = [
       },
       {
         text: " Cut it out. Stop teasing me. I am cured.",
-        time: 73.16,
+        time: 73.56,
         end: 76.2,
       },
       {
