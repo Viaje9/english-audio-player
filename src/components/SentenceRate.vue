@@ -1,14 +1,14 @@
 <template>
   <slot></slot>
-  <div class="d-flex">
-    <input type="range" id="speed-control" :value="progress" :min="min" :max="max" step="0.1" @input="updateProgress" />
-    <span class="pause-marker" @click="pauseAudio">⏸️</span>
+  <div class="d-flex sentence-scrubber">
+    <input type="range" :value="progress" :min="min" :max="max" step="0.1" @input="updateProgress" />
+    <button class="pause-marker" @click="pauseAudio" aria-label="暫停">⏸</button>
   </div>
   <!-- <span>{{ progress }} {{ min }} {{ max }}</span> -->
 </template>
 
 <script setup>
-import { defineEmits, computed } from 'vue';
+import { computed } from 'vue';
 
 const props = defineProps({
   progress: {

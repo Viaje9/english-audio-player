@@ -1,36 +1,52 @@
 <template>
-  <div>
-    <!-- 修改導航欄 -->
+  <div class="app-shell">
     <nav class="navbar">
       <ul>
-        <li><a id="prev-lesson" @click="prevLesson">上一課</a></li>
+        <li>
+          <a id="prev-lesson" class="lesson-link" @click="prevLesson" aria-label="上一課">
+            <ChevronLeft :size="18" stroke-width="2.4" />
+            <span>上一課</span>
+          </a>
+        </li>
         <li><a id="current-lesson" class="active">{{ currentLessonName }}</a></li>
-        <li><a id="next-lesson" @click="nextLesson">下一課</a></li>
+        <li>
+          <a id="next-lesson" class="lesson-link" @click="nextLesson" aria-label="下一課">
+            <span>下一課</span>
+            <ChevronRight :size="18" stroke-width="2.4" />
+          </a>
+        </li>
       </ul>
     </nav>
 
-    <!-- 音頻播放器控制區域 -->
     <div class="audio-player">
-      <button class="auto-play-btn" @click="autoPlay = !autoPlay">{{ autoPlay ? '自動播放' : '重複播放' }}</button>
+      <button class="auto-play-btn" @click="autoPlay = !autoPlay">
+        <Repeat2 :size="17" stroke-width="2.3" />
+        <span>{{ autoPlay ? '自動播放' : '重複播放' }}</span>
+      </button>
       <audio id="audio" ref="audio" :src="audio.src" @play="updatePlayStatus" @pause="updatePlayStatus"
         @timeupdate="updateProgressBar"></audio>
-      <input type="range" id="progress-bar" v-model="progress" min="0" max="100" @input="seekAudio" />
-      <input type="range" id="speed-control" v-model="playbackRate" min="0.5" max="2" step="0.1" @input="updateSpeed" />
-      <label for="speed-control">播放速度: <span id="speed-value">{{ playbackRate }}x</span></label>
+      <div class="control-field progress-field">
+        <label for="progress-bar">進度</label>
+        <input type="range" id="progress-bar" v-model="progress" min="0" max="100" @input="seekAudio" />
+      </div>
+      <div class="control-field speed-field">
+        <label for="speed-control">速度 <span id="speed-value">{{ playbackRate }}x</span></label>
+        <input type="range" id="speed-control" v-model="playbackRate" min="0.5" max="2" step="0.1" @input="updateSpeed" />
+      </div>
 
     </div>
 
-    <!-- 新增計數器組件 -->
     <Counter />
 
-    <!-- 逐字稿顯示區域 -->
     <div class="transcript">
       <p id="transcript-text">
         <template v-for="(item) in transcript" :key="item.time">
           <SentenceRate :progress="audio.currentTime" :start-time="item.time" :end-time="item.end"
             @updateProgress="handleUpdateProgress" @pauseAudio="playPause()">
-            <div class="d-flex">
-              <span class="auto-play" @click="playSentenceWithNext(item.time, item.end, $event)">↩️</span>
+            <div class="d-flex sentence-line">
+              <button class="auto-play sentence-repeat" @click="playSentenceWithNext(item.time, item.end, $event)" aria-label="從這句開始播放">
+                <CornerDownRight :size="15" stroke-width="2.4" />
+              </button>
               <span class="sentence" v-if="item.text" :id="item.time" :class="{ highlight: isHighlighted(item.time) }"
                 @mouseup="playSentenceDebounce(item.time, item.end, $event)">
                 <span v-html="item.text"></span>
@@ -42,11 +58,17 @@
       </p>
     </div>
 
-    <!-- 新增懸浮控制區 -->
     <div class="floating-controls">
-      <button id="rewind" @click="rewind">⏪</button>
-      <button id="play-pause" @click="playPause">{{ isPlaying ? '⏸️' : '▶️' }}</button>
-      <button id="fast-forward" @click="fastForward">⏩</button>
+      <button id="rewind" @click="rewind" aria-label="倒回開頭">
+        <Rewind :size="21" fill="currentColor" stroke-width="2.2" />
+      </button>
+      <button id="play-pause" class="primary-control" @click="playPause" :aria-label="isPlaying ? '暫停' : '播放'">
+        <Pause v-if="isPlaying" :size="25" fill="currentColor" stroke-width="2.2" />
+        <Play v-else :size="25" fill="currentColor" stroke-width="2.2" />
+      </button>
+      <button id="fast-forward" @click="fastForward" aria-label="跳到結尾">
+        <FastForward :size="21" fill="currentColor" stroke-width="2.2" />
+      </button>
     </div>
   </div>
 
@@ -56,6 +78,7 @@ import { lessons } from "@/assets/transcript.js";
 import { ref, onMounted } from "vue";
 import SentenceRate from "@/components/SentenceRate.vue";
 import Counter from "@/components/Counter.vue";
+import { ChevronLeft, ChevronRight, CornerDownRight, FastForward, Pause, Play, Repeat2, Rewind } from "lucide-vue-next";
 
 // 課程名稱
 const currentLessonName = ref("");

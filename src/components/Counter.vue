@@ -42,37 +42,75 @@ const reset = () => {
 
 <style scoped>
 .counter-container {
-  margin: 1rem;
-  padding: 1rem;
-  border: 1px solid #ccc;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  width: min(calc(100% - 24px), 820px);
+  margin: 12px auto 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line, #dbe4dd);
   border-radius: 8px;
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: 0 8px 18px rgba(22, 38, 31, 0.06);
   text-align: center;
 }
 
 .counter-display {
-  font-size: 1.2rem;
-  margin-bottom: 0.5rem;
+  color: var(--ink-soft, #5d6961);
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-align: left;
+}
+
+.counter-controls {
+  display: grid;
+  grid-template-columns: 38px 38px 58px;
+  gap: 7px;
 }
 
 .counter-controls button {
-  margin: 0 0.5rem;
-  padding: 0.5rem 1rem;
+  min-height: 38px;
+  margin: 0;
+  padding: 0;
   border: none;
-  border-radius: 4px;
-  background-color: #4CAF50;
+  border-radius: 8px;
+  background-color: var(--moss, #1d6f5c);
   color: white;
+  font-size: 0.96rem;
+  font-weight: 900;
   cursor: pointer;
 }
 
 .counter-controls button:hover {
-  background-color: #45a049;
+  background-color: var(--moss-dark, #12483c);
+}
+
+.counter-controls button:active {
+  transform: translateY(1px) scale(0.99);
 }
 
 .reset-btn {
-  background-color: #f44336 !important;
+  background-color: var(--clay, #b84a2f) !important;
+  font-size: 0.82rem !important;
 }
 
 .reset-btn:hover {
-  background-color: #da190b !important;
+  background-color: #8f321f !important;
+}
+
+@media (max-width: 380px) {
+  .counter-container {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .counter-display {
+    text-align: center;
+  }
+
+  .counter-controls {
+    grid-template-columns: 1fr 1fr 1.2fr;
+  }
 }
 </style> 
