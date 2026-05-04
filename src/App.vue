@@ -47,7 +47,8 @@
               <button class="auto-play sentence-repeat" @click="playSentenceWithNext(item.time, item.end, $event)" aria-label="從這句開始播放">
                 <CornerDownRight :size="15" stroke-width="2.4" />
               </button>
-              <span class="sentence" v-if="item.text" :id="item.time" :class="{ highlight: isHighlighted(item.time) }"
+              <span class="sentence" v-if="item.text" :id="item.time" :ref="el => setSentenceElement(item.time, el)"
+                :class="{ highlight: isHighlighted(item.time) }"
                 @mouseup="playSentenceDebounce(item.time, item.end, $event)">
                 <span v-html="item.text"></span>
               </span>
@@ -59,14 +60,14 @@
     </div>
 
     <div class="floating-controls">
-      <button id="rewind" @click="rewind" aria-label="倒回開頭">
+      <button id="rewind" @click="rewind" aria-label="倒退 5 秒">
         <Rewind :size="21" fill="currentColor" stroke-width="2.2" />
       </button>
       <button id="play-pause" class="primary-control" @click="playPause" :aria-label="isPlaying ? '暫停' : '播放'">
         <Pause v-if="isPlaying" :size="25" fill="currentColor" stroke-width="2.2" />
         <Play v-else :size="25" fill="currentColor" stroke-width="2.2" />
       </button>
-      <button id="fast-forward" @click="fastForward" aria-label="跳到結尾">
+      <button id="fast-forward" @click="fastForward" aria-label="快轉 5 秒">
         <FastForward :size="21" fill="currentColor" stroke-width="2.2" />
       </button>
     </div>
@@ -75,7 +76,7 @@
 </template>
 <script setup>
 import { lessons } from "@/assets/transcript.js";
-import { ref, onMounted } from "vue";
+import { ref, onMounted, onBeforeUnmount, nextTick, watch } from "vue";
 import SentenceRate from "@/components/SentenceRate.vue";
 import Counter from "@/components/Counter.vue";
 import { ChevronLeft, ChevronRight, CornerDownRight, FastForward, Pause, Play, Repeat2, Rewind } from "lucide-vue-next";
@@ -98,6 +99,74 @@ const currentSentenceTime = ref(null);
 const playbackRate = ref(1);
 
 const autoPlay = ref(false);
+const SKIP_SECONDS = 5;
+const CENTER_ROOT_MARGIN = "-42% 0px -42% 0px";
+const sentenceElements = new Map();
+let activeSentenceObserver = null;
+let observedSentenceElement = null;
+let pendingCenterFrame = null;
+let keydownHandler = null;
+
+const setSentenceElement = (time, element) => {
+  if (element) {
+    sentenceElements.set(time, element);
+    return;
+  }
+
+  sentenceElements.delete(time);
+};
+
+const scrollSentenceToCenter = (element) => {
+  if (!element) return;
+
+  if (pendingCenterFrame) {
+    window.cancelAnimationFrame(pendingCenterFrame);
+  }
+
+  pendingCenterFrame = window.requestAnimationFrame(() => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    element.scrollIntoView({
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+      block: "center",
+      inline: "nearest",
+    });
+    pendingCenterFrame = null;
+  });
+};
+
+const clearActiveSentenceObserver = () => {
+  activeSentenceObserver?.disconnect();
+  activeSentenceObserver = null;
+  observedSentenceElement = null;
+};
+
+const centerHighlightedSentence = async (time) => {
+  clearActiveSentenceObserver();
+
+  if (time === null) return;
+
+  await nextTick();
+  const element = sentenceElements.get(time);
+  if (!element) return;
+
+  observedSentenceElement = element;
+
+  if (!("IntersectionObserver" in window)) {
+    scrollSentenceToCenter(element);
+    return;
+  }
+
+  activeSentenceObserver = new IntersectionObserver(([entry]) => {
+    if (!entry || entry.isIntersecting || observedSentenceElement !== element) return;
+    scrollSentenceToCenter(element);
+  }, {
+    root: null,
+    rootMargin: CENTER_ROOT_MARGIN,
+    threshold: 0,
+  });
+
+  activeSentenceObserver.observe(element);
+};
 
 const handleUpdateProgress = ($event) => {
   if (autoPlay.value) {
@@ -126,7 +195,7 @@ const nextLesson = () => {
 
 // 倒退
 const rewind = () => {
-  audio.value.currentTime = 0;
+  updateCurrentTime(audio.value.currentTime - SKIP_SECONDS);
 };
 
 // 播放暫停
@@ -140,7 +209,13 @@ const playPause = () => {
 
 // 快進
 const fastForward = () => {
-  audio.value.currentTime = audio.value.duration;
+  updateCurrentTime(audio.value.currentTime + SKIP_SECONDS);
+};
+
+const updateCurrentTime = (time) => {
+  const duration = Number.isFinite(audio.value.duration) ? audio.value.duration : 0;
+  audio.value.currentTime = duration ? Math.min(Math.max(time, 0), duration) : Math.max(time, 0);
+  syncPlaybackProgress();
 };
 
 // 設置課程
@@ -168,6 +243,14 @@ const updatePlayTime = (info) => {
 
 // 更新播放進度條
 const updateProgressBar = (event) => {
+  syncPlaybackProgress();
+};
+
+const syncPlaybackProgress = () => {
+  if (!Number.isFinite(audio.value.duration) || audio.value.duration === 0) {
+    progress.value = 0;
+    return;
+  }
   progress.value = (audio.value.currentTime / audio.value.duration) * 100;
   highlightCurrentSentence();
 };
@@ -223,17 +306,20 @@ const playSentenceWithNext = (startTime) => {
 
 // 高亮當前播放的句子
 const highlightCurrentSentence = () => {
-  transcript.value.forEach(item => {
-    if (audio.value.currentTime >= item.time && audio.value.currentTime <= item.end) {
-      currentSentenceTime.value = item.time;
-    }
-  });
+  const currentSentence = transcript.value.find(item => audio.value.currentTime >= item.time && audio.value.currentTime <= item.end);
+  currentSentenceTime.value = currentSentence?.time ?? null;
 };
 
 // 判斷是否高亮
 const isHighlighted = (time) => {
   return currentSentenceTime.value === time;
 };
+
+watch(currentSentenceTime, (time, previousTime) => {
+  if (time !== previousTime) {
+    centerHighlightedSentence(time);
+  }
+});
 
 // 更新播放速度
 const updateSpeed = () => {
@@ -255,12 +341,23 @@ const init = () => {
 init();
 
 onMounted(() => {
-  document.addEventListener('keydown', (event) => {
+  keydownHandler = (event) => {
     if (event.code === 'Space') {
       event.preventDefault();
       playPause();
     }
-  });
+  };
+  document.addEventListener('keydown', keydownHandler);
+});
+
+onBeforeUnmount(() => {
+  if (keydownHandler) {
+    document.removeEventListener('keydown', keydownHandler);
+  }
+  clearActiveSentenceObserver();
+  if (pendingCenterFrame) {
+    window.cancelAnimationFrame(pendingCenterFrame);
+  }
 });
 
 </script>
